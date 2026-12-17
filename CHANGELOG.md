@@ -2,6 +2,17 @@
 
 ## MeldHop
 
+### Stable v0.3.0 · 2026-12-17
+
+[Release notes](https://github.com/AshishBytes/MeldHop/releases/tag/v0.3.0)
+
+- [meldhop-android-v0.3.0.apk](https://github.com/AshishBytes/MeldHop/releases/download/v0.3.0/meldhop-android-v0.3.0.apk)
+- [meldhop-windows-arm64-v0.3.0-setup.exe](https://github.com/AshishBytes/MeldHop/releases/download/v0.3.0/meldhop-windows-arm64-v0.3.0-setup.exe)
+- [meldhop-windows-arm64-v0.3.0.zip](https://github.com/AshishBytes/MeldHop/releases/download/v0.3.0/meldhop-windows-arm64-v0.3.0.zip)
+- [meldhop-windows-x64-v0.3.0-setup.exe](https://github.com/AshishBytes/MeldHop/releases/download/v0.3.0/meldhop-windows-x64-v0.3.0-setup.exe)
+- [meldhop-windows-x64-v0.3.0.zip](https://github.com/AshishBytes/MeldHop/releases/download/v0.3.0/meldhop-windows-x64-v0.3.0.zip)
+- [SHA256SUMS.txt](https://github.com/AshishBytes/MeldHop/releases/download/v0.3.0/SHA256SUMS.txt)
+
 ### Preview v0.3.0-beta · 2026-12-16
 
 [Release notes](https://github.com/AshishBytes/MeldHop/releases/tag/v0.3.0-beta)

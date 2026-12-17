@@ -1,2 +1,2 @@
-- [MeldHop](https://github.com/AshishBytes/MeldHop) — Send files, links and clipboard text between your phone and PC over local Wi-Fi or a hotspot. [Preview v0.3.0-beta · 2026-12-16](https://github.com/AshishBytes/MeldHop/releases/tag/v0.3.0-beta)
+- [MeldHop](https://github.com/AshishBytes/MeldHop) — Send files, links and clipboard text between your phone and PC over local Wi-Fi or a hotspot. [Stable v0.3.0 · 2026-12-17](https://github.com/AshishBytes/MeldHop/releases/tag/v0.3.0)
 - [MeldCut](https://github.com/AshishBytes/MeldCut) — Turn recordings into short videos. Trim clips, revise captions and render from a local editor or the command line. [Setup guide](https://github.com/AshishBytes/MeldCut#readme)
