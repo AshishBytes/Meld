@@ -23,7 +23,7 @@ for(const url of urls){
    status=res.status
    if(res.ok){
     if(url.includes('github.io')&&!(await res.text()).includes('MeldHop'))status='Unexpected page'
-    else {await res.body?.cancel();break}
+    else {if(!res.bodyUsed)await res.body?.cancel();break}
    }
   }catch{status='Unavailable'}
  }
