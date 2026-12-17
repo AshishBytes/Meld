@@ -21,3 +21,7 @@ test('registry, links and navigation',()=>{
  for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+id+'"'))
  assert.ok(!html.includes('{{'))
 })
+test('publish workflow enables GitHub Pages during setup',()=>{
+ const workflow=read('.github/workflows/pages.yml','utf8')
+ assert.match(workflow,/uses: actions\/configure-pages@v5\s+with:\s+enablement: true/)
+})
