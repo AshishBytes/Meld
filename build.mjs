@@ -1,6 +1,8 @@
+import {render} from './render.mjs'
 import { readFileSync as read, writeFileSync as write, copyFileSync } from 'node:fs'
 
 const products = JSON.parse(read('products.json', 'utf8'))
+const latest = render(products)
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const gh = 'https://github.com/AshishBytes/'
 
@@ -57,7 +59,7 @@ for (const p of products) {
     `</div>`
 
   history += `<p class="history-item"><span>${escape(p.old)}</span><span aria-hidden="true">→</span><a href="#${id}">${name}</a></p>`
-  list += `- [${name}](${url}) — ${p.summary} [Releases](${url}/releases)\n`
+  list += `- [${name}](${url}) — ${p.summary} ${latest[name]}\n`
 }
 
 let html = read('template.html', 'utf8')
@@ -72,5 +74,5 @@ write(
   'README.md',
   '# Meld by AshishBytes\n\nIndependent, local-first tools by Ashish Singh. Each project owns its code, releases, permissions and license.\n\n' +
     list +
-    '\n[History and roadmap](docs/history.md) · [Developer guide](docs/guide.md) · [Brand](brand/README.md)\n\nBuild with Node 22 or newer using `node build.mjs` and check with `node --test test.mjs`. Serve dist/ as a static directory. No package installation required.\n'
+    '\n[Changelog](CHANGELOG.md) · [Automation](docs/automation.md) · [History and roadmap](docs/history.md) · [Developer guide](docs/guide.md) · [Brand](brand/README.md)\n\nBuild with Node 22 or newer using `node build.mjs` and check with `node --test test.mjs`. Serve dist/ as a static directory. No package installation required.\n'
 )

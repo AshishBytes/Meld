@@ -1,0 +1,30 @@
+name: Sync Meld catalogue
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+concurrency: meld-sync
+jobs:
+  sync:
+    if: github.repository == 'AshishBytes/Meld' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node catalog.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: node build.mjs
+      - run: node --test test.mjs automation.test.mjs
+      - name: Commit only changed outputs
+        run: |
+          git add products.json history.json CHANGELOG.md profile.md dist/index.html dist/registry.json README.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync Meld catalogue and release history"
+          git push origin HEAD:main

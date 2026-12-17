@@ -11,5 +11,5 @@ jobs:
         with:
           node-version: 22
       - run: node build.mjs
-      - run: node --test test.mjs
-      - run: git diff --exit-code -- dist README.md
+      - run: node --test test.mjs automation.test.mjs
+      - run: git diff --exit-code -- dist README.md CHANGELOG.md profile.md

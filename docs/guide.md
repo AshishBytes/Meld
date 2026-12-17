@@ -4,10 +4,10 @@ The catalogue links to independently maintained repositories. Each app owns its 
 
 ## Add a product
 
-1. Add a record to products.json using the exact repository name, a unique Meld-prefixed identifier, a six-digit accent color, a tested setup path, platform requirements and steps. Update the icon choice in build.mjs.
+1. Follow [product onboarding](automation.md) before building the catalogue.
 2. Run node build.mjs and node --test test.mjs. Review the generated README, dist/index.html and dist/registry.json. The stylesheet and release script in dist are maintained directly.
 3. Serve dist as a static directory. Test narrow layouts, both system color schemes, keyboard navigation, offline fallback and external links. Commit generated output with the source.
-4. Add the separate engineering case study in the portfolio. Preserve prior project URLs. The project descriptions are curated independently of release data.
+4. Review the generated profile section and changelog.
 
 ## Release data
 

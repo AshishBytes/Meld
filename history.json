@@ -1,0 +1,48 @@
+{
+  "MeldHop": [
+    {
+      "id": 484899458,
+      "tag": "v0.3.0-beta",
+      "date": "2026-12-16",
+      "preview": true,
+      "files": [
+        "meldhop-android-v0.3.0-beta.apk",
+        "meldhop-windows-arm64-v0.3.0-beta-setup.exe",
+        "meldhop-windows-arm64-v0.3.0-beta.zip",
+        "meldhop-windows-x64-v0.3.0-beta-setup.exe",
+        "meldhop-windows-x64-v0.3.0-beta.zip",
+        "SHA256SUMS.txt"
+      ],
+      "available": true
+    },
+    {
+      "id": 479380899,
+      "tag": "v0.2.0",
+      "date": "2026-12-12",
+      "preview": false,
+      "files": [
+        "nexrelay-android-v0.2.0.apk",
+        "nexrelay-windows-arm64-v0.2.0-setup.exe",
+        "nexrelay-windows-arm64-v0.2.0.zip",
+        "nexrelay-windows-x64-v0.2.0-setup.exe",
+        "nexrelay-windows-x64-v0.2.0.zip",
+        "SHA256SUMS.txt"
+      ],
+      "available": true
+    },
+    {
+      "id": 479337707,
+      "tag": "v0.1.0",
+      "date": "2026-12-12",
+      "preview": false,
+      "files": [
+        "nexrelay-android-v0.1.0.apk",
+        "nexrelay-windows-arm64-v0.1.0.zip",
+        "nexrelay-windows-x64-v0.1.0.zip",
+        "SHA256SUMS.txt"
+      ],
+      "available": true
+    }
+  ],
+  "MeldCut": []
+}

@@ -1,0 +1,25 @@
+name: Meld availability and weekly report
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '8 */6 * * *'
+    - cron: '35 4 * * 1'
+permissions:
+  contents: read
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node health.mjs
+        env:
+          WEEKLY: ${{ github.event.schedule != '8 */6 * * *' }}
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event.schedule != '8 */6 * * *'
+        with:
+          name: meld-health
+          path: health.md
+          retention-days: 90
