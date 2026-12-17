@@ -1,23 +1,173 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Meld by AshishBytes — File sharing and video editing</title>
 <meta name="description" content="Move files between Android and Windows with MeldHop. Edit short videos locally with MeldCut. Setup guides, release notes and source code.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="releases.js"></script>
-</head><body id="top">
-<header><a class="brand" href="#top"><img src="mark.svg" alt="" width="38" height="38">Meld</a><nav><a href="#products">Products</a><a href="#releases">Releases</a><a href="#story">Our story</a></nav><a class="outline" href="https://github.com/AshishBytes/Meld">GitHub ↗</a></header>
+<link rel="icon" href="mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="releases.js"></script>
+</head>
+<body id="top">
+<header class="site-header">
+  <a class="brand" href="#top"><span class="brand-mark"><img src="mark.svg" alt="" width="32" height="32"></span><span>Meld</span></a>
+  <nav aria-label="Primary">
+    <a href="#products">Products</a>
+    <a href="#releases">Releases</a>
+    <a href="#story">Our story</a>
+  </nav>
+  <a class="btn-quiet" href="https://github.com/AshishBytes/Meld">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+
 <main>
-<section class="hero"><div><small><i></i>Software by AshishBytes</small>
-<h1>From phone<br>to <em>final cut.</em></h1>
-<p>Move a recording to your PC, then edit it there. Two independent tools keep the work on your devices.</p>
-<a class="pill" href="#products">Explore products <span>↓</span></a></div>
-<div class="art" aria-hidden="true">{{wave}}</div></section>
-<section id="products"><h2>Products</h2><div class="grid">{{cards}}</div></section>
-<section id="workflow"><small>Using both tools</small><h2>One recording, two apps</h2><div class="steps"><div><b>01 &nbsp; Send</b><p>Share a recording from your Android gallery to your paired PC with MeldHop.</p></div><div><b>02 &nbsp; Edit</b><p>Open the saved folder from the Windows inbox and select that file in MeldCut.</p></div><div><b>03 &nbsp; Return</b><p>Render the finished clip, then drag the export into MeldHop to send it back.</p></div></div></section>
-<section id="releases"><h2>Downloads &amp; release notes</h2><div class="grid">{{updates}}</div></section>
-<section id="story" class="grid"><div><small>Our story</small><h2>Why I built Meld</h2><p>I'm Ashish Singh. I wanted to stop messaging myself files between devices. I also wanted a repeatable way to turn recordings into short videos. Those two projects became the first tools in Meld.</p>{{history}}</div>
-<div><details open><summary>What's next?</summary><p>Direct import from the MeldHop inbox into MeldCut is planned. Today you choose the saved file manually. Each app works on its own.</p></details>
-<details><summary>What stays on my device?</summary><p>MeldHop transfers over a local network. MeldCut can contact external providers for AI and publishing. This page requests published release information from GitHub and caches it in your browser for up to an hour.</p></details>
-<details><summary>Where can I get support?</summary><p>Open the app's source link and choose Issues. Include your operating system and app version. Keep private footage, pairing codes and credentials out of public reports.</p></details></div></section>
-</main><footer><a href="https://github.com/AshishBytes/Meld/tree/main/docs">Developer docs ↗</a><a href="https://ashishbytes.vercel.app">Ashish Singh ↗</a><a href="#top">Back to top ↑</a></footer>
-</body></html>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow reveal" style="--d:0">Software by AshishBytes</p>
+    <h1 class="reveal" style="--d:1">From phone<br>to <em>final cut</em></h1>
+    <p class="hero-sub reveal" style="--d:2">Move a recording to your PC over local Wi-Fi, then trim and caption it there. Two independent tools keep the work on your devices.</p>
+    <div class="hero-actions reveal" style="--d:3">
+      <a class="btn-primary" href="#products">Explore products <span aria-hidden="true">↓</span></a>
+      <a class="btn-secondary" href="#releases">Release notes</a>
+    </div>
+  </div>
+
+  <div class="workbench reveal" style="--d:2" aria-label="Meld workflow preview">
+    <div class="wb-bar">
+      <div class="wb-tabs" role="tablist" aria-label="Product preview">
+        <button type="button" class="wb-tab is-active" role="tab" aria-selected="true" aria-controls="wb-hop" id="tab-hop" data-wb-tab="hop">
+          <span class="dot dot-hop" aria-hidden="true"></span>MeldHop
+        </button>
+        <button type="button" class="wb-tab" role="tab" aria-selected="false" aria-controls="wb-cut" id="tab-cut" data-wb-tab="cut">
+          <span class="dot dot-cut" aria-hidden="true"></span>MeldCut
+        </button>
+      </div>
+      <span class="wb-meta">Local session</span>
+    </div>
+
+    <div class="wb-panels">
+      <div class="wb-panel is-active" id="wb-hop" role="tabpanel" aria-labelledby="tab-hop">
+        <div class="wb-route">
+          <div class="wb-device">
+            <span class="wb-label">Source</span>
+            <strong>Android phone</strong>
+            <span class="wb-mono">Wi-Fi · 192.168.1.14</span>
+          </div>
+          <div class="wb-link" aria-hidden="true">
+            <span class="wb-line"></span>
+            <span class="wb-arrow">→</span>
+          </div>
+          <div class="wb-device">
+            <span class="wb-label">Destination</span>
+            <strong>Windows inbox</strong>
+            <span class="wb-mono">Paired · Local</span>
+          </div>
+        </div>
+        <div class="wb-file">
+          <div>
+            <strong>recording_1080p.mp4</strong>
+            <span class="wb-mono">42.8 MB · Local network</span>
+          </div>
+          <span class="wb-badge wb-badge-hop">Saved to inbox</span>
+        </div>
+        <div class="wb-ruler" aria-hidden="true">
+          <span>0 MB</span><span>14 MB</span><span>28 MB</span><span>42.8 MB</span>
+        </div>
+      </div>
+
+      <div class="wb-panel" id="wb-cut" role="tabpanel" aria-labelledby="tab-cut" hidden>
+        <div class="wb-stage">
+          <div class="wb-frame">
+            <span class="wb-timecode">00:12.4 / 00:31.8</span>
+            <p class="wb-caption">“Local transfer, then straight to the cut.”</p>
+          </div>
+        </div>
+        <div class="wb-timeline" aria-hidden="true">
+          <div class="wb-ticks"></div>
+          <div class="wb-clip">
+            <span>recording_1080p.mp4</span>
+            <span class="wb-mono">00:04.2 – 00:31.8</span>
+          </div>
+        </div>
+        <div class="wb-ruler" aria-hidden="true">
+          <span>00:00</span><span>00:10</span><span>00:20</span><span>00:30</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="section" data-reveal>
+  <div class="section-head">
+    <p class="eyebrow">Products</p>
+    <h2>Two focused tools</h2>
+  </div>
+  <div class="grid">{{cards}}</div>
+</section>
+
+<section id="workflow" class="section" data-reveal>
+  <div class="section-head">
+    <p class="eyebrow">Using both tools</p>
+    <h2>One recording, two apps</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <h3>Send</h3>
+      <p>Share a recording from your Android gallery to your paired PC with MeldHop.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <h3>Edit</h3>
+      <p>Open the saved folder from the Windows inbox and select that file in MeldCut.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <h3>Return</h3>
+      <p>Render the finished clip, then drag the export into MeldHop to send it back.</p>
+    </div>
+  </div>
+</section>
+
+<section id="releases" class="section" data-reveal>
+  <div class="section-head">
+    <p class="eyebrow">Releases</p>
+    <h2>Downloads &amp; release notes</h2>
+  </div>
+  <div class="grid">{{updates}}</div>
+</section>
+
+<section id="story" class="section story-grid" data-reveal>
+  <div class="story-intro">
+    <p class="eyebrow">Our story</p>
+    <h2>Why I built Meld</h2>
+    <p>I'm Ashish Singh. I wanted to stop messaging myself files between devices. I also wanted a repeatable way to turn recordings into short videos. Those two projects became the first tools in Meld.</p>
+    <div class="history-list">{{history}}</div>
+  </div>
+  <div class="faq-list">
+    <details open>
+      <summary>What's next?</summary>
+      <p>Direct import from the MeldHop inbox into MeldCut is planned. Today you choose the saved file manually. Each app works on its own.</p>
+    </details>
+    <details>
+      <summary>What stays on my device?</summary>
+      <p>MeldHop transfers over a local network. MeldCut can contact external providers for AI and publishing. This page requests published release information from GitHub and caches it in your browser for up to an hour.</p>
+    </details>
+    <details>
+      <summary>Where can I get support?</summary>
+      <p>Open the app's source link and choose Issues. Include your operating system and app version. Keep private footage, pairing codes and credentials out of public reports.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <a href="https://github.com/AshishBytes/Meld/tree/main/docs">Developer docs <span aria-hidden="true">↗</span></a>
+  <a href="https://ashishbytes.vercel.app">Ashish Singh <span aria-hidden="true">↗</span></a>
+  <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+</footer>
+</body>
+</html>
