@@ -29,13 +29,13 @@ for (const p of products) {
 
   const icon =
     name === 'MeldHop'
-      ? 'M3 12h20m-6-6 6 6-6 6M29 20H9m6-6-6 6 6 6'
-      : 'M5 7h22v18H5z M13 12l7 4-7 4z M5 3h22 M5 29h22'
+      ? '<svg viewBox="0 0 128 128" aria-hidden="true" fill="none"><path d="M64 78L103 37V94" stroke="rgba(255,255,255,0.65)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 94V37L64 78" stroke="white" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="78" r="5" fill="white"/></svg>'
+      : '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none"><path d="M13 48V14H21L32 30.5L43 14H51V24.5L43 30V25.5L32 42L21 25.5V48H13Z" fill="white"/><path d="M43 35L51 29.5V48H43V35Z" fill="rgba(255,255,255,0.75)"/><rect x="13" y="52" width="38" height="3.5" rx="1.75" fill="rgba(255,255,255,0.75)"/></svg>'
 
   cards +=
     `<article class="card spotlight" id="${id}" style="--accent:${accent}">` +
       `<div class="card-head">` +
-        `<span class="app-icon"><svg viewBox="0 0 32 32" aria-hidden="true" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="${icon}"/></svg></span>` +
+        `<span class="app-icon">${icon}</span>` +
         `<span class="platform">${escape(p.platform)}</span>` +
       `</div>` +
       `<h3>${name}</h3>` +
