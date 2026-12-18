@@ -1,6 +1,21 @@
 {
   "MeldHop": [
     {
+      "id": 487574286,
+      "tag": "v0.3.1",
+      "date": "2026-12-18",
+      "preview": false,
+      "files": [
+        "meldhop-android-v0.3.1.apk",
+        "meldhop-windows-arm64-v0.3.1-setup.exe",
+        "meldhop-windows-arm64-v0.3.1.zip",
+        "meldhop-windows-x64-v0.3.1-setup.exe",
+        "meldhop-windows-x64-v0.3.1.zip",
+        "SHA256SUMS.txt"
+      ],
+      "available": true
+    },
+    {
       "id": 487020755,
       "tag": "v0.3.0",
       "date": "2026-12-17",
